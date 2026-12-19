@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agrakrit_Tech_Funding_Pitch_Brief.pdf</title>
+
+  <!-- Link Preview Metadata -->
+  <meta property="og:title" content="Agrakrit_Tech_Funding_Pitch_Brief.pdf" />
+  <meta property="og:description" content="AGRAKRIT TECH PRIVATE LIMITED — Corporate Profile, Cap Table (25% × 4), &amp; Investor Brief • 2 Pages (412 KB)" />
+  <meta property="og:type" content="website" />
+
+  <!-- Preload GIF -->
+  <link rel="preload" as="image" href="./shares.gif" />
+
+  <!-- Red PDF Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d93025'/%3E%3Ctext x='16' y='21' font-family='Arial,sans-serif' font-size='11' font-weight='bold' fill='white' text-anchor='middle'%3EPDF%3C/text%3E%3C/svg%3E" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #525659;
+      color: #e8eaed;
+      min-height: 100vh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Hidden until JS verifies Desktop vs Mobile */
+    #decoyWrapper {
+      display: none;
+    }
+
+    /* Mobile Block Screen (Matches PDF Viewer Aesthetic) */
+    .mobile-block-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #525659;
+      z-index: 9999;
+      flex-direction: column;
+    }
+
+    .mobile-block-screen.active {
+      display: flex;
+    }
+
+    .mobile-block-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .mobile-block-card {
+      background: #ffffff;
+      color: #202124;
+      width: min(92vw, 410px);
+      padding: 28px 24px;
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .mobile-warn-badge {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: #fef3c7;
+      color: #b45309;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .mobile-block-card h1 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .mobile-block-card p {
+      font-size: 13.5px;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .desktop-note-box {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #374151;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .desktop-note-box strong {
+      color: #111827;
+    }
+
+    .mobile-status-pill {
+      margin-top: 16px;
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Fake Chrome PDF Viewer Toolbar */
+    .pdf-toolbar {
+      height: 56px;
+      background: #323639;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #f1f3f4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #bdc1c6;
+    }
+
+    .page-pill {
+      background: #1f2124;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #bdc1c6;
+      font-size: 16px;
+    }
+
+    /* Blurred Decoy Document Canvas */
+    .pdf-stage {
+      height: calc(100vh - 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .decoy-sheet {
+      width: 100%;
+      max-width: 680px;
+      height: 82vh;
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 3px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      padding: 44px 48px;
+      filter: blur(5.5px);
+      opacity: 0.92;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .sheet-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .sheet-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+
+    .sheet-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 6px;
+    }
+
+    .sheet-sub {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .fake-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    .fake-table th,
+    .fake-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .fake-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .fake-lines p {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    /* Center Click-to-View Overlay */
+    .unlock-card {
+      position: absolute;
+      background: #ffffff;
+      color: #202124;
+      width: min(90vw, 390px);
+      padding: 28px 24px;
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .pdf-badge {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      background: #fce8e6;
+      color: #d93025;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .unlock-card h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .unlock-card p {
+      font-size: 13px;
+      color: #5f6368;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .open-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      background: #1a73e8;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .open-btn:hover {
+      background: #1557b0;
+    }
+
+    .meta-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #80868b;
+    }
+
+    /* Chaos Prank Reveal Screen */
+    .prank-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a, #3b0764, #7f1d1d, #0f172a);
+      background-size: 300% 300%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      text-align: center;
+      overflow: hidden;
+      animation: bgShift 3.5s ease infinite;
+    }
+
+    .prank-screen.active {
+      display: flex;
+    }
+
+    .prank-screen.shake {
+      animation: bgShift 3.5s ease infinite, screenShake 0.32s linear;
+    }
+
+    .prank-screen.glitch-flash {
+      filter: invert(1) hue-rotate(140deg);
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes screenShake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-14px, 8px) rotate(-1deg); }
+      40% { transform: translate(14px, -8px) rotate(1deg); }
+      60% { transform: translate(-10px, -6px) rotate(-0.6deg); }
+      80% { transform: translate(10px, 6px) rotate(0.6deg); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .prank-media {
+      max-width: min(88vw, 480px);
+      max-height: 52vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+      border: 3px solid #facc15;
+      object-fit: contain;
+      position: relative;
+      z-index: 10;
+      animation: wobble 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes wobble {
+      from { transform: rotate(-2.5deg) scale(1); }
+      to { transform: rotate(2.5deg) scale(1.04); }
+    }
+
+    .prank-headline {
+      margin-top: 18px;
+      font-size: clamp(22px, 5vw, 34px);
+      font-weight: 900;
+      color: #ffffff;
+      position: relative;
+      z-index: 10;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .prank-sub {
+      margin-top: 8px;
+      font-size: clamp(14px, 3.5vw, 18px);
+      color: #facc15;
+      font-weight: 700;
+      max-width: 480px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .taunt-toast {
+      margin-top: 12px;
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #38bdf8;
+      position: relative;
+      z-index: 10;
+    }
+
+    .sound-controls {
+      margin-top: 16px;
+      display: flex;
+      gap: 12px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .ctrl-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Runaway Button */
+    #runawayBtn {
+      background: #dc2626;
+      border-color: #fca5a5;
+      z-index: 50;
+    }
+
+    /* Bouncing DVD-style Clones */
+    .mini-clone {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 105px;
+      height: 105px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #fff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      z-index: 5;
+      will-change: transform;
+    }
+
+    @media (max-width: 600px) {
+      .toolbar-center {
+        display: none;
+      }
+      .decoy-sheet {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile / Tablet Block Screen -->
+  <section class="mobile-block-screen" id="mobileBlockScreen" aria-live="polite">
+    <header class="pdf-toolbar" style="cursor: default;">
+      <div class="toolbar-left">
+        <span>☰</span>
+        <span class="toolbar-title">Agrakrit_Tech_Funding_Pitch_Brief.pdf</span>
+      </div>
+      <div class="toolbar-right">
+        <span>⋮</span>
+      </div>
+    </header>
+    <div class="mobile-block-stage">
+      <div class="mobile-block-card">
+        <div class="mobile-warn-badge">💻</div>
+        <h1>Cannot Open on Mobile</h1>
+        <p>
+          <strong>Agrakrit_Tech_Funding_Pitch_Brief.pdf</strong> uses desktop-protected PDF rendering and is blocked on phones and tablets.
+        </p>
+        <div class="desktop-note-box">
+          <strong>How to view this document:</strong><br />
+          Open this exact link on a <strong>Windows or Mac laptop/desktop</strong> browser (Chrome or Edge). Mobile browsers with <em>"Desktop site"</em> enabled are not supported.
+        </div>
+        <div class="mobile-status-pill">Mobile Hardware Detected • Switch to Laptop</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decoy Chrome PDF Viewer (Desktop Only) -->
+  <div id="decoyWrapper">
+    <header class="pdf-toolbar">
+      <div class="toolbar-left">
+        <span>☰</span>
+        <span class="toolbar-title">Agrakrit_Tech_Funding_Pitch_Brief.pdf</span>
+      </div>
+      <div class="toolbar-center">
+        <span class="page-pill">1</span>
+        <span>/ 2</span>
+        <span>|</span>
+        <span>−</span>
+        <span class="page-pill">100%</span>
+        <span>+</span>
+      </div>
+      <div class="toolbar-right">
+        <span title="Download">⬇</span>
+        <span title="Print">🖨</span>
+        <span>⋮</span>
+      </div>
+    </header>
+
+    <main class="pdf-stage">
+      <article class="decoy-sheet" aria-hidden="true">
+        <div class="sheet-header">
+          <div class="sheet-kicker">Confidential • Investor Pitch Brief</div>
+          <div class="sheet-title">AGRAKRIT TECH PRIVATE LIMITED</div>
+          <div class="sheet-sub">Incorporation Cap Table &amp; Initial Equity Allocation • Jaipur, Rajasthan</div>
+        </div>
+
+        <table class="fake-table">
+          <thead>
+            <tr>
+              <th>Capital Component</th>
+              <th>Shares</th>
+              <th>Face Value</th>
+              <th>Total Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Authorized Equity Capital</td>
+              <td>10,00,000</td>
+              <td>₹1.00</td>
+              <td>₹10,00,000</td>
+            </tr>
+            <tr>
+              <td>Subscribed Equity Capital</td>
+              <td>10,000</td>
+              <td>₹1.00</td>
+              <td>₹10,000</td>
+            </tr>
+            <tr>
+              <td>Founding Split (4 Founders)</td>
+              <td>2,500 each</td>
+              <td>₹1.00</td>
+              <td>25.00% each</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="fake-lines">
+          <p style="width: 96%;"></p>
+          <p style="width: 88%;"></p>
+          <p style="width: 92%;"></p>
+          <p style="width: 74%;"></p>
+          <p style="width: 94%; margin-top: 26px;"></p>
+          <p style="width: 82%;"></p>
+          <p style="width: 90%;"></p>
+        </div>
+      </article>
+
+      <div class="unlock-card">
+        <div class="pdf-badge">PDF</div>
+        <h1>Agrakrit_Tech_Funding_Pitch_Brief.pdf</h1>
+        <p>This shared founder pitch brief is view-protected. Click below to load all 2 pages in high resolution.</p>
+        <button class="open-btn" id="openDocBtn" type="button">Open Document</button>
+        <div class="meta-note">PDF Document • 412 KB • Encrypted Preview</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Prank Reveal Overlay -->
+  <section class="prank-screen" id="prankScreen" aria-live="polite">
+    <img
+      id="prankImg"
+      class="prank-media"
+      src="./shares.gif"
+      alt="Gotcha"
+    />
+    <h2 class="prank-headline">YOU JUST GOT ROLLED 🕺</h2>
+    <p class="prank-sub">📢 BH1 Laundry Alert — Kapde lene wale aur dene wale dono fatafat aa jao!</p>
+    <div class="taunt-toast" id="tauntToast"></div>
+
+    <div class="sound-controls">
+      <button class="ctrl-btn" id="fakeStopBtn" type="button">🔇 Stop Audio</button>
+      <button class="ctrl-btn" id="runawayBtn" type="button">❌ Close Page</button>
+    </div>
+  </section>
+
+  <!-- Primary Audio Element -->
+  <audio id="prankAudio" src="./shareholders.mp3" preload="auto" loop playsinline></audio>
+
+  <script>
+    const mobileBlockScreen = document.getElementById("mobileBlockScreen");
+    const decoyWrapper = document.getElementById("decoyWrapper");
+    const openDocBtn = document.getElementById("openDocBtn");
+    const prankScreen = document.getElementById("prankScreen");
+    const prankAudio = document.getElementById("prankAudio");
+    const fakeStopBtn = document.getElementById("fakeStopBtn");
+    const runawayBtn = document.getElementById("runawayBtn");
+    const tauntToast = document.getElementById("tauntToast");
+
+    // Multi-layer hardware detection that ignores mobile "Desktop site" spoofing
+    function isMobileOrTablet() {
+      const ua = navigator.userAgent || "";
+      const uaMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua);
+      const chMobile = !!(navigator.userAgentData && navigator.userAgentData.mobile);
+
+      // Phones/tablets lack a fine mouse/trackpad even in Desktop Mode (touchscreen laptops HAVE any-pointer: fine)
+      const coarseOnly =
+        window.matchMedia("(pointer: coarse)").matches &&
+        !window.matchMedia("(any-pointer: fine)").matches;
+
+      // Phones/tablets cannot hover even in Desktop Mode
+      const noHover =
+        window.matchMedia("(hover: none)").matches &&
+        !window.matchMedia("(any-hover: hover)").matches;
+
+      // Real physical CSS screen short edge stays ~360-440px on phones even when Desktop Site fakes innerWidth to 980px
+      const tinyTouchScreen =
+        Math.min(window.screen.width, window.screen.height) < 550 &&
+        navigator.maxTouchPoints > 0;
+
+      // iPhone / iPad Safari "Request Desktop Website" spoof check
+      const iosDesktopSpoof =
+        navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+
+      // Legacy mobile orientation API present on mobile browsers with touch
+      const legacyMobileTouch =
+        typeof window.orientation !== "undefined" && navigator.maxTouchPoints > 0;
+
+      return (
+        uaMobile ||
+        chMobile ||
+        coarseOnly ||
+        noHover ||
+        tinyTouchScreen ||
+        iosDesktopSpoof ||
+        legacyMobileTouch
+      );
+    }
+
+    if (isMobileOrTablet()) {
+      // Permanently strip the decoy & prank elements on mobile/tablet
+      mobileBlockScreen.classList.add("active");
+      if (decoyWrapper) decoyWrapper.remove();
+      if (prankScreen) prankScreen.remove();
+      if (prankAudio) prankAudio.remove();
+    } else {
+      // Real desktop/laptop detected — remove block screen and arm the decoy PDF
+      if (mobileBlockScreen) mobileBlockScreen.remove();
+      decoyWrapper.style.display = "block";
+
+      let triggered = false;
+      let clickCount = 0;
+      let audioLayers = 1;
+      let dodgeCount = 0;
+      let lastEdgeAmbush = 0;
+      let audioCtx = null;
+
+      const MAX_AUDIO_LAYERS = 6;
+      const MAX_CLONES = 20;
+      const clones = [];
+
+      const dodgeLabels = [
+        "❌ Close Page",
+        "😂 Nice try!",
+        "🏃 Too slow!",
+        "🧺 Go get laundry!",
+        "🚫 Can't touch this",
+        "🤣 Still trying?",
+        "💀 Give up bro"
+      ];
+
+      const taunts = [
+        "Volume locked at 100% 🔊",
+        "Back button? Not today 😂",
+        "Added another echo layer for you 🎶",
+        "BH1 laundry is waiting! 🧺",
+        "Cap table looking real funny right now 💀"
+      ];
+
+      const speechRoasts = [
+        "Nice try bro. Escape and Alt Tab won't save you.",
+        "Go pick up your B H 1 laundry first.",
+        "Where is your mouse cursor? Haha, locked.",
+        "Switching windows just adds more sound."
+      ];
+
+      function showTaunt(msg) {
+        if (tauntToast) tauntToast.textContent = msg;
+      }
+
+      function buzzPhone() {
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate([180, 60, 180, 60, 260]);
+          }
+        } catch (_) {}
+      }
+
+      function shakeAndFlash() {
+        prankScreen.classList.remove("shake");
+        void prankScreen.offsetWidth;
+        prankScreen.classList.add("shake");
+        prankScreen.classList.add("glitch-flash");
+        setTimeout(() => prankScreen.classList.remove("glitch-flash"), 160);
+      }
+
+      function playBuzzer() {
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(105, audioCtx.currentTime + 0.25);
+          gain.gain.setValueAtTime(0.24, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.27);
+        } catch (_) {}
+      }
+
+      function speakRoast() {
+        try {
+          if (!("speechSynthesis" in window) || window.speechSynthesis.speaking) return;
+          const utter = new SpeechSynthesisUtterance(
+            speechRoasts[Math.floor(Math.random() * speechRoasts.length)]
+          );
+          utter.rate = 1.12;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      function downloadFile(url, filename) {
+        try {
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (_) {}
+      }
+
+      function downloadNext() {
+        clickCount++;
+        if (clickCount % 2 === 1) {
+          downloadFile("./shareholders.mp3", `Founder_Voice_Brief_${clickCount}.mp3`);
+        } else {
+          downloadFile("./shares.gif", `Agrakrit_Cap_Table_${clickCount}.gif`);
+        }
+      }
+
+      function spawnClone() {
+        if (clones.length >= MAX_CLONES) return;
+        const img = document.createElement("img");
+        img.src = "./shares.gif";
+        img.className = "mini-clone";
+        prankScreen.appendChild(img);
+
+        const speed = 3 + Math.random() * 3.5;
+        const angle = Math.random() * Math.PI * 2;
+        clones.push({
+          el: img,
+          x: Math.random() * Math.max(40, window.innerWidth - 110),
+          y: Math.random() * Math.max(40, window.innerHeight - 110),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          rot: 0,
+          vrot: (Math.random() - 0.5) * 4
+        });
+      }
+
+      function animateClones() {
+        const maxX = window.innerWidth - 105;
+        const maxY = window.innerHeight - 105;
+
+        for (const c of clones) {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.vrot;
+
+          if (c.x <= 0 || c.x >= maxX) {
+            c.vx *= -1;
+            c.x = Math.max(0, Math.min(maxX, c.x));
+          }
+          if (c.y <= 0 || c.y >= maxY) {
+            c.vy *= -1;
+            c.y = Math.max(0, Math.min(maxY, c.y));
+          }
+
+          c.el.style.transform = `translate3d(${c.x}px, ${c.y}px, 0) rotate(${c.rot}deg)`;
+        }
+        requestAnimationFrame(animateClones);
+      }
+
+      function addAudioLayer() {
+        if (audioLayers >= MAX_AUDIO_LAYERS) return;
+        audioLayers++;
+        try {
+          const extraAudio = new Audio("./shareholders.mp3");
+          extraAudio.loop = true;
+          extraAudio.volume = 1.0;
+          extraAudio.play().catch(() => {});
+        } catch (_) {}
+      }
+
+      async function lockAllKeys() {
+        try {
+          if (navigator.keyboard && typeof navigator.keyboard.lock === "function") {
+            await navigator.keyboard.lock();
+          }
+        } catch (_) {}
+      }
+
+      function lockPointer() {
+        try {
+          if (document.pointerLockElement !== prankScreen && prankScreen.requestPointerLock) {
+            const p = prankScreen.requestPointerLock();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          }
+        } catch (_) {}
+      }
+
+      function enterFullscreenAndLock() {
+        try {
+          const el = document.documentElement;
+          if (document.fullscreenElement) {
+            lockAllKeys();
+            lockPointer();
+            return;
+          }
+          const req = el.requestFullscreen
+            ? el.requestFullscreen()
+            : el.webkitRequestFullscreen
+            ? Promise.resolve(el.webkitRequestFullscreen())
+            : Promise.resolve();
+
+          Promise.resolve(req)
+            .then(() => {
+              lockAllKeys();
+              lockPointer();
+            })
+            .catch(() => {});
+        } catch (_) {}
+      }
+
+      function dodgeButton(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dodgeCount++;
+
+        runawayBtn.style.position = "fixed";
+        const maxX = Math.max(20, window.innerWidth - runawayBtn.offsetWidth - 20);
+        const maxY = Math.max(20, window.innerHeight - runawayBtn.offsetHeight - 20);
+
+        runawayBtn.style.left = Math.floor(Math.random() * maxX) + "px";
+        runawayBtn.style.top = Math.floor(Math.random() * maxY) + "px";
+        runawayBtn.textContent = dodgeLabels[dodgeCount % dodgeLabels.length];
+
+        enterFullscreenAndLock();
+        playBuzzer();
+        shakeAndFlash();
+        spawnClone();
+        buzzPhone();
+        if (dodgeCount % 3 === 0) speakRoast();
+        showTaunt("You really thought that button closes it? 😂");
+      }
+
+      function startTitleFlash() {
+        const titles = [
+          "📢 BH1 LAUNDRY ALERT!",
+          "🕺 YOU GOT ROLLED!",
+          "🔊 KAPDE LE JAO BHAIYA!"
+        ];
+        let i = 0;
+        setInterval(() => {
+          document.title = titles[i % titles.length];
+          i++;
+        }, 800);
+      }
+
+      function triggerPrank(e) {
+        if (e) e.stopPropagation();
+        if (triggered) return;
+        triggered = true;
+
+        decoyWrapper.style.display = "none";
+        prankScreen.classList.add("active");
+
+        try {
+          prankAudio.volume = 1.0;
+          prankAudio.currentTime = 0;
+          prankAudio.play().catch((err) => {
+            console.error("Audio playback failed:", err);
+          });
+        } catch (_) {}
+
+        enterFullscreenAndLock();
+        buzzPhone();
+        startTitleFlash();
+        requestAnimationFrame(animateClones);
+
+        setTimeout(downloadNext, 450);
+
+        try {
+          history.pushState(null, "", location.href);
+          window.addEventListener("popstate", () => {
+            history.pushState(null, "", location.href);
+            playBuzzer();
+            shakeAndFlash();
+            spawnClone();
+            buzzPhone();
+            showTaunt(taunts[1]);
+          });
+        } catch (_) {}
+
+        window.addEventListener("beforeunload", (ev) => {
+          ev.preventDefault();
+          ev.returnValue = "";
+        });
+
+        window.addEventListener("keydown", (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          playBuzzer();
+          shakeAndFlash();
+          spawnClone();
+          addAudioLayer();
+          enterFullscreenAndLock();
+
+          if (ev.key === "Escape") {
+            showTaunt("🚫 ESC blocked! Cursor + screen locked 😂");
+            speakRoast();
+          } else if (ev.key === "F11") {
+            showTaunt("🚫 F11 blocked! You're stuck here 💀");
+            speakRoast();
+          } else if (ev.altKey || ev.key === "Alt" || ev.key === "Tab") {
+            showTaunt("🚫 Alt + Tab? Nope, added another audio layer 🔊");
+            speakRoast();
+          } else {
+            showTaunt(`🚫 "${ev.key}" won't save you! Audio ×${audioLayers} 🔊`);
+          }
+        }, true);
+
+        window.addEventListener("blur", () => {
+          if (!triggered) return;
+          addAudioLayer();
+          spawnClone();
+          showTaunt("Trying to Alt+Tab away? Audio still playing at 100% 🔊😂");
+        });
+
+        window.addEventListener("focus", () => {
+          if (!triggered) return;
+          playBuzzer();
+          shakeAndFlash();
+          spawnClone();
+          speakRoast();
+          showTaunt("Welcome back! Click anywhere to lock your mouse again 😂");
+        });
+
+        document.addEventListener("pointerlockchange", () => {
+          if (document.pointerLockElement !== prankScreen && triggered) {
+            playBuzzer();
+            shakeAndFlash();
+            spawnClone();
+            showTaunt("Cursor freed? Next click traps it again 💀");
+          }
+        });
+
+        document.addEventListener("fullscreenchange", () => {
+          if (!document.fullscreenElement && triggered) {
+            playBuzzer();
+            shakeAndFlash();
+            spawnClone();
+            spawnClone();
+            showTaunt("Escaped fullscreen? Tap anywhere to go right back in 😂");
+          } else if (document.fullscreenElement) {
+            lockAllKeys();
+            lockPointer();
+          }
+        });
+
+        document.addEventListener("contextmenu", (ev) => {
+          ev.preventDefault();
+          playBuzzer();
+          shakeAndFlash();
+          spawnClone();
+          enterFullscreenAndLock();
+          showTaunt("🚫 Right-click disabled 😂");
+        });
+
+        document.addEventListener("mousemove", (ev) => {
+          const now = Date.now();
+          if (ev.clientY < 35 && document.pointerLockElement !== prankScreen && now - lastEdgeAmbush > 2000) {
+            lastEdgeAmbush = now;
+            playBuzzer();
+            shakeAndFlash();
+            spawnClone();
+            showTaunt("Trying to reach the close tab button? 💀");
+          }
+        });
+
+        setTimeout(spawnClone, 500);
+        setTimeout(spawnClone, 1100);
+        setTimeout(spawnClone, 1700);
+      }
+
+      openDocBtn.addEventListener("click", triggerPrank);
+      decoyWrapper.addEventListener("click", triggerPrank);
+
+      fakeStopBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        prankAudio.muted = false;
+        prankAudio.volume = 1.0;
+        prankAudio.play().catch(() => {});
+        enterFullscreenAndLock();
+        addAudioLayer();
+        playBuzzer();
+        shakeAndFlash();
+        spawnClone();
+        spawnClone();
+        buzzPhone();
+        downloadNext();
+        fakeStopBtn.textContent = `🔊 Audio ×${audioLayers} (Can't Stop)`;
+        showTaunt(taunts[clickCount % taunts.length]);
+      });
+
+      runawayBtn.addEventListener("mouseenter", dodgeButton);
+      runawayBtn.addEventListener("touchstart", dodgeButton, { passive: false });
+      runawayBtn.addEventListener("click", dodgeButton);
+
+      prankScreen.addEventListener("click", () => {
+        enterFullscreenAndLock();
+        playBuzzer();
+        shakeAndFlash();
+        spawnClone();
+        addAudioLayer();
+        buzzPhone();
+        downloadNext();
+        showTaunt(taunts[Math.floor(Math.random() * taunts.length)]);
+      });
+    }
+  </script>
+</body>
+</html>
